@@ -37,4 +37,6 @@ jobs:
       - name: Health check (Hyprland / Wayland are optional and only warn)
         run: ./gacha-reader doctor
       - name: Tests inside the installer's venv
-        run: .venv/bin/python -m unittest discover -s tests
+        run: |
+          sudo apt-get install -y fonts-dejavu-core
+          .venv/bin/python -m unittest discover -s tests -v

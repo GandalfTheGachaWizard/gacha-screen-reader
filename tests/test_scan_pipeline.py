@@ -8,7 +8,19 @@ from gacha_screen_reader import screen, artifacts as A
 from gacha_screen_reader.database import Database
 
 SETS = ["Gladiator's Finale", "Wanderer's Troupe", "Crimson Witch of Flames"]
-font_path = next(p for p in glob.glob('/usr/share/fonts/**/NotoSans-Regular.ttf', recursive=True))
+def _find_font():
+    for name in ("NotoSans-Regular.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf", "Arial.ttf"):
+        for root in ("/usr/share/fonts", "/usr/local/share/fonts", str(Path.home() / ".fonts"), "/Library/Fonts"):
+            hit = next(iter(glob.glob(f"{root}/**/{name}", recursive=True)), None)
+            if hit:
+                return hit
+    return None
+
+
+font_path = _find_font()
+if font_path is None:
+    import unittest
+    raise unittest.SkipTest("no TrueType font found (install fonts-dejavu-core / noto-fonts)")
 F = lambda s: ImageFont.truetype(font_path, s)
 
 def panel(x0, lines, img, d):
