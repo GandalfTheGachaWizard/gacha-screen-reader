@@ -1,0 +1,8 @@
+requests
+beautifulsoup4
+lxml
+Pillow
+numpy
+opencv-python-headless
+PyQt6
+# system tools (not pip): grim, tesseract + tesseract-data-eng, notify-send (libnotify); Hyprland (hyprctl) for window capture

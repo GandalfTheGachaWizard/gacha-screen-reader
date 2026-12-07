@@ -1,0 +1,23 @@
+name: Calibration report (resolution / aspect ratio / ZZZ layout)
+description: The item panel is not found at your resolution, or you checked a layout that was not verified
+labels: [calibration]
+body:
+  - type: markdown
+    attributes:
+      value: "Run `gacha-reader calibrate <game>` with the item screen open. If the boxes miss the panel, move them with `--set` until a scan works, then paste the working values."
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options: [Genshin Impact, Zenless Zone Zero, Wuthering Waves]
+    validations: {required: true}
+  - type: input
+    id: res
+    attributes:
+      label: Resolution and aspect ratio
+    validations: {required: true}
+  - type: textarea
+    id: layout
+    attributes:
+      label: Working `layout.json` (or "default boxes work")
+      render: json

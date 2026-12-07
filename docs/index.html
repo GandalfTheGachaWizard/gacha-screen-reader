@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gacha Screen Reader: builds, inventory and best loadouts for Genshin, ZZZ and Wuthering Waves</title>
+<meta name="description" content="Read your game screen, keep an inventory of artifacts, Drive Discs and Echoes, and get the best build from the gear you own. Read-only: screenshots and OCR only.">
+<meta property="og:title" content="Gacha Screen Reader">
+<meta property="og:description" content="Screen-reading inventory and set-aware build calculator for Genshin Impact, Zenless Zone Zero and Wuthering Waves.">
+<meta property="og:image" content="screenshots/calculator-ww.png">
+<style>
+  :root { --bg:#0e1118; --panel:#161b26; --edge:#252c3b; --text:#e6e9f0; --muted:#98a1b3; --accent:#5b8cff; --ok:#34c78b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Inter,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
+  header.nav { border-bottom:1px solid var(--edge); background:var(--panel); }
+  header.nav .wrap { display:flex; align-items:center; gap:22px; height:56px; }
+  header.nav b { font-size:17px; } header.nav .sp { flex:1; }
+  .hero { padding:64px 0 36px; text-align:center; }
+  .hero h1 { font-size:clamp(32px,5vw,52px); line-height:1.1; margin:0 0 16px; letter-spacing:-.02em; }
+  .hero p { color:var(--muted); font-size:19px; max-width:720px; margin:0 auto 28px; }
+  .btn { display:inline-block; padding:11px 22px; border-radius:10px; background:var(--accent); color:#fff; font-weight:600; margin:0 5px 10px; }
+  .btn.alt { background:transparent; border:1px solid var(--edge); color:var(--text); }
+  .badge { display:inline-block; border:1px solid var(--ok); color:var(--ok); border-radius:99px; padding:3px 12px; font-size:13px; margin-bottom:20px; }
+  .shot { width:100%; border-radius:14px; border:1px solid var(--edge); box-shadow:0 24px 60px #0008; display:block; }
+  section { padding:44px 0; }
+  h2 { font-size:28px; margin:0 0 6px; letter-spacing:-.01em; } .sub { color:var(--muted); margin:0 0 26px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--edge); border-radius:14px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:18px; }
+  figure { margin:0; } figcaption { color:var(--muted); font-size:14px; margin-top:8px; text-align:center; }
+  pre { background:var(--panel); border:1px solid var(--edge); border-radius:12px; padding:16px 18px; overflow:auto; font-size:14px; }
+  code { font-family:ui-monospace,"JetBrains Mono",Menlo,monospace; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border-radius:12px; overflow:hidden; font-size:15px; }
+  th,td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--edge); } th { color:var(--muted); font-weight:600; }
+  tr:last-child td { border-bottom:0; }
+  footer { border-top:1px solid var(--edge); padding:28px 0 44px; color:var(--muted); font-size:14px; }
+  .y { color:var(--ok); } .n { color:#e0b45b; }
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <b>Gacha Screen Reader</b><span class="sp"></span>
+  <a href="#features">Features</a><a href="#install">Install</a><a href="#safety">Safety</a>
+  <a class="repo" href="#">GitHub</a>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <span class="badge">Read-only: screenshots + OCR only</span>
+  <h1>Your gear, read from the screen.<br>Your best build, from what you own.</h1>
+  <p>An inventory and build calculator for <b>Genshin Impact</b>, <b>Zenless Zone Zero</b> and <b>Wuthering Waves</b>. Open an item in game, press one key, and it is saved, rated and used to find your best loadout for every recommended set.</p>
+  <a class="btn" href="#install">Install</a><a class="btn alt repo" href="#">View on GitHub</a>
+</div>
+<img class="shot" src="screenshots/characters.png" alt="Character page with build, teams and best teammates">
+
+<section id="features">
+  <h2>What it does</h2><p class="sub">Everything runs locally; the only network access is the guide sites you choose to update from.</p>
+  <div class="grid">
+    <div class="card"><h3>Reads the item panel</h3><p>Artifacts, Drive Discs and Echoes: slot, set, level, main stat and substats, with roll counts, roll quality and CRIT value. Impossible values are caught instead of saved.</p></div>
+    <div class="card"><h3>One-key scanning</h3><p>A Scan button or any key you bind (written to your Hyprland config, removable). The result arrives as a desktop notification.</p></div>
+    <div class="card"><h3>Set-aware build calculator</h3><p>Weights, preferred mains and target sets come from the character's guide. You get the best loadout from <i>your</i> items for each set, with the bonus it activates and the weakest piece.</p></div>
+    <div class="card"><h3>Any resolution</h3><p>Geometry is relative to the frame, OCR scale follows the height, black bars are trimmed. 720p to 4K read identically; a calibrate command covers odd layouts.</p></div>
+    <div class="card"><h3>Builds and teams</h3><p>Portraits, stats, builds and ranked best teammates scraped from Prydwen and Game8. No API keys.</p></div>
+    <div class="card"><h3>Portable and hackable</h3><p>Plain Python source. <code>pack.sh</code> makes an archive (optionally with your data), <code>install.sh</code> sets it up anywhere.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Screenshots</h2><p class="sub">Real captures from the app.</p>
+  <div class="two">
+    <figure><img class="shot" src="screenshots/inventory-ww.png" alt="Echo inventory grid"><figcaption>Inventory: Wuthering Waves echoes as a tile grid, with stat ranges</figcaption></figure>
+    <figure><img class="shot" src="screenshots/calculator-ww.png" alt="Build calculator for Wuthering Waves"><figcaption>Build calculator: best echoes you own for Jinhsi</figcaption></figure>
+    <figure><img class="shot" src="screenshots/inventory-gi.png" alt="Genshin artifact inventory"><figcaption>Inventory: Genshin artifacts</figcaption></figure>
+    <figure><img class="shot" src="screenshots/calculator-zzz.png" alt="Build calculator for Zenless Zone Zero"><figcaption>Build calculator: Zenless Zone Zero</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Status</h2><p class="sub">Honest coverage, so you know what to expect.</p>
+  <table>
+    <tr><th></th><th>Characters / teams</th><th>Item reader</th><th>Calculator</th></tr>
+    <tr><td>Genshin Impact</td><td class="y">yes</td><td class="y">verified live</td><td class="y">yes</td></tr>
+    <tr><td>Wuthering Waves</td><td class="y">yes</td><td class="y">verified live, both echo windows</td><td class="y">yes</td></tr>
+    <tr><td>Zenless Zone Zero</td><td class="y">yes</td><td class="n">not yet verified on a live screen</td><td class="y">yes</td></tr>
+  </table>
+  <p class="sub" style="margin-top:14px">Window capture and the hotkey need Hyprland; other desktops get whole-screen capture. Calibration reports for other resolutions and ZZZ layouts are very welcome.</p>
+</section>
+
+<section id="install">
+  <h2>Install</h2><p class="sub">Linux + Wayland. The installer fetches <code>grim</code>, <code>tesseract</code> (English data), Python packages and Qt libraries with pacman / apt / dnf / zypper (asks before <code>sudo</code>). Window capture and the hotkey need Hyprland.</p>
+<pre><code>git clone <span class="repo-url">https://github.com/GandalfTheGachaWizard/gacha-screen-reader</span>
+cd gacha-screen-reader
+./install.sh          # installs missing system + Python dependencies, launcher, menu entry
+gacha-reader          # then press "Update database" once
+gacha-reader doctor   # health check if anything looks off</code></pre>
+  <p class="sub">Moving to another PC? <code>./pack.sh --with-data</code>, extract there, run <code>./install.sh</code>.</p>
+</section>
+
+<section id="safety">
+  <h2>Read-only by construction</h2>
+  <p class="sub">It takes screenshots of the game window and runs OCR on them. It never opens, attaches to or reads the game process, injects anything, or sends input.</p>
+  <div class="grid">
+    <div class="card"><h3>Command allow-list</h3><p>Only <code>grim</code>, <code>tesseract</code>, <code>hyprctl clients|monitors</code> and <code>notify-send</code> can be executed. Everything else is refused in code.</p></div>
+    <div class="card"><h3>Self-check</h3><p><code>gacha-reader safety</code> runs the refusal tests and an AST scan that bans process, memory and input libraries. CI runs it on every push.</p></div>
+    <div class="card"><h3>Your call</h3><p>Third-party tools next to an online game are always at your own risk. Check the game's terms.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  MIT licensed. Unofficial fan project, not affiliated with HoYoverse, Kuro Games, Prydwen or Game8; character data is fetched on your machine from prydwen.gg and game8.co. Game names are trademarks of their owners.
+</div></footer>
+
+<script>
+  // Point the GitHub links at this repository when served from <user>.github.io/<repo>/
+  (function () {
+    var m = location.hostname.match(/^(.+)\.github\.io$/), repo = location.pathname.split('/')[1];
+    if (!m || !repo) return;
+    var url = 'https://github.com/' + m[1] + '/' + repo;
+    document.querySelectorAll('a.repo').forEach(function (a) { a.href = url; });
+    document.querySelectorAll('.repo-url').forEach(function (s) { s.textContent = url; });
+  })();
+</script>
+</body>
+</html>

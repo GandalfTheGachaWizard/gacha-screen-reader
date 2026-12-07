@@ -1,0 +1,14 @@
+#!/bin/sh
+# Launch Gacha Screen Reader (GUI). Pass a subcommand for CLI use, e.g. `gacha-reader update all`.
+# Uses the private .venv created by install.sh when there is one, otherwise the system python.
+DIR="$(dirname "$(readlink -f "$0")")"
+if [ -x "$DIR/.venv/bin/python" ]; then
+    PY="$DIR/.venv/bin/python"
+elif [ -n "$GACHA_PYTHON" ]; then
+    PY="$GACHA_PYTHON"
+elif [ -x /usr/bin/python3 ]; then
+    PY=/usr/bin/python3
+else
+    PY=python3
+fi
+exec "$PY" "$DIR/main.py" "$@"

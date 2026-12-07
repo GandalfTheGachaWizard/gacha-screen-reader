@@ -1,0 +1,31 @@
+name: Bug report
+description: Something is read wrong, crashes, or a calculator result looks off
+labels: [bug]
+body:
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options: [Genshin Impact, Zenless Zone Zero, Wuthering Waves, Not game specific]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: {required: true}
+  - type: input
+    id: res
+    attributes:
+      label: Game resolution / window mode / monitor scaling
+      placeholder: "2560x1440 fullscreen, scale 1.0"
+  - type: textarea
+    id: debug
+    attributes:
+      label: Output of `gacha-reader inventory scan --game <game> --no-save --debug` (for reading problems)
+      render: text
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: "`python3 --version`, `tesseract --version | head -1`, compositor, distro"
+      render: text

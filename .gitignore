@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.tar.gz
+# the author's earlier prototype, not part of the project
+old/
+# personal data produced by pack.sh --with-data
+userdata/
+# local scratch / captures
+*.log
+calibrate.png
